@@ -40,6 +40,7 @@ COMMON = {
     "grid",
     "water",
     "camera",
+    "shots",
     "events",
     "audio",
 }
@@ -151,8 +152,19 @@ def validate(s, root):
         check(t > last, "camera times must increase")
         last = t
     check(timeline[0][0] == 0, "first camera key must be at 0")
+    shots = s.get("shots", [])
+    check(
+        isinstance(shots, list) and len(shots) <= 16, "shots: expected up to 16 items"
+    )
+    if shots:
+        from .cine.timeline import validate_shots
+
+        validate_shots(shots, s["duration"], s["fps"], root)
     events = s.get("events")
-    check(isinstance(events, list) and 0 < len(events) <= 300, "provide 1..300 events")
+    check(
+        isinstance(events, list) and len(events) <= 300 and (events or shots),
+        "supply events or shots (max 300 events)",
+    )
     last = -1
     busy = -1
     for i, e in enumerate(events):

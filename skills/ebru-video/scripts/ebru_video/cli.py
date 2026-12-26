@@ -44,7 +44,13 @@ def operate(args):
     cv.setNumThreads(3)
     if cmd == "doctor":
         media.tools()
+        if args.cine:
+            from .cine.compiler import load
+
+            for name in ("undersea", "boat", "koi"):
+                load(name)
         return {
+            "cine": "compiled" if args.cine else "not requested",
             "ebru": __version__,
             "python": sys.version.split()[0],
             "numpy": np.__version__,
@@ -68,6 +74,7 @@ def operate(args):
             "name": s["name"],
             "frames": round(s["duration"] * s["fps"]),
             "events": len(s["events"]),
+            "shots": len(s.get("shots", [])),
         }
     dest = args.out
     check(args.width is None or args.width > 0, "width must be positive")
@@ -142,9 +149,11 @@ def main():
     )
     parser.add_argument("--version", action="version", version=__version__)
     sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("doctor", help="check the environment")
+    sub.add_parser("doctor", help="check the environment").add_argument(
+        "--cine", action="store_true", help="compile all bundled C++17 passes"
+    )
     init = sub.add_parser("init", help="copy a scene to edit")
-    init.add_argument("preset", choices=["river", "bloom"])
+    init.add_argument("preset", choices=["river", "bloom", "voyage"])
     init.add_argument("out", type=Path)
     sub.add_parser("verify", help="decode MP4 and check all timestamps").add_argument(
         "video", type=Path

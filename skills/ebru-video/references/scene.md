@@ -1,6 +1,6 @@
 # 场景格式与常用操作
 
-所有时间单位为秒，事件覆盖从 at 开始的 duration 区间。每一帧采样该帧曝光结束时的状态。JSON 使用 UTF-8，色值为 sRGB。完整模板在 [金川晓渡](../scripts/ebru_video/examples/river.json) 和 [朱砂入碧](../scripts/ebru_video/examples/bloom.json)。
+镜头可选项 shots 见 [出水、锦鲤与撑篙](cinema.md)。只有镜头时可写 `"events": []`。所有时间单位为秒，事件覆盖从 at 开始的 duration 区间。每一帧采样该帧曝光结束时的状态。JSON 使用 UTF-8，色值为 sRGB。完整模板在 [金川晓渡](../scripts/ebru_video/examples/river.json) 和 [朱砂入碧](../scripts/ebru_video/examples/bloom.json)。
 
 ## 最小片例
 

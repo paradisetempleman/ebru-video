@@ -34,6 +34,11 @@ class Film:
     def __init__(self, s, root):
         self.water = w = Water(s)
         self.events = s["events"]
+        self.cine = None
+        if s.get("shots"):
+            from .cine.timeline import Timeline
+
+            self.cine = Timeline(s, root)
         self.fps = s["fps"]
         self.ink = np.zeros((w.h, w.w, 4), "f")
         self.needle = None
@@ -309,5 +314,7 @@ class Film:
                     self.radial(j, e, hi, lo)
                 else:
                     self.stylus(j, e, hi, lo)
+            if self.cine:
+                self.cine.excite(self, t, dt)
             u, v = self.water.step(t + dt, dt, self.ink[:, :, 3])
             self.transport(u, v)

@@ -4,7 +4,7 @@
 
 ![金川晓渡，青绿山形、金河与日出](gallery/river.jpg)
 
-[下载横版演示 · 金川晓渡](https://github.com/paradisetempleman/ebru-video/releases/download/v0.1.0/river-1080p.mp4) · [下载竖版演示 · 朱砂入碧](https://github.com/paradisetempleman/ebru-video/releases/download/v0.1.0/bloom-1080p.mp4) · [全部发布文件](https://github.com/paradisetempleman/ebru-video/releases/tag/v0.1.0)
+[下载横版演示 · 金川晓渡](https://github.com/paradisetempleman/ebru-video/releases/download/v0.1.0/river-1080p.mp4) · [下载竖版演示 · 朱砂入碧](https://github.com/paradisetempleman/ebru-video/releases/download/v0.1.0/bloom-1080p.mp4) · [下载绯鳞渡](https://github.com/paradisetempleman/ebru-video/releases/download/v0.2.0/voyage.mp4) · [最新发布](https://github.com/paradisetempleman/ebru-video/releases/latest)
 
 ## 第一支短片
 
@@ -36,6 +36,22 @@ ebru verify river.mp4
 | --- | --- | --- |
 | [river](skills/ebru-video/scripts/ebru_video/examples/river.json) | 1920 × 1080，8 秒，24 fps | 山脊、金河路径、太阳位置、印记 |
 | [bloom](skills/ebru-video/scripts/ebru_video/examples/bloom.json) | 1080 × 1920，6 秒，24 fps | 色环、挑瓣方向、花茎与叶片 |
+| [voyage](skills/ebru-video/scripts/ebru_video/examples/voyage.json) | 1280 × 720，6 秒，24 fps | 水下颜料、鱼跃落点、竹筏航线、撑篙次数 |
+
+## 从水下跟着一尾锦鲤出水
+
+![绯鳞渡分镜](gallery/voyage.jpg)
+
+```sh
+ebru doctor --cine
+ebru init voyage lake.json
+ebru board lake.json board.jpg --grid 360
+ebru still lake.json tail.png --time 2.16 --width 960
+```
+
+看完分镜后运行 `ebru render lake.json lake.mp4`。想让鱼向左跃，交换 koi 的 from 和 to，同时把滴墨点挪到新的起跳位置。想看篙尖激起的波纹，把 raft 的 strokes 改为 2，再比较同一时刻的水面。
+
+三个模块都能单独使用。在 macOS 或 Linux 上准备支持 C++17 的 clang++ 或 g++，按需编译。基础模板 river、bloom 无需编译器。详见 [镜头参数与 Python 接口](skills/ebru-video/references/cinema.md)。
 
 <details><summary>看竖版末幅，试着改一支花</summary>
 
@@ -71,10 +87,10 @@ ebru render flower.json flower.mp4
 
 [water.py](skills/ebru-video/scripts/ebru_video/water.py) 从方向波谱计算波高、法线和载流，再叠加工具接触引起的余波。[film.py](skills/ebru-video/scripts/ebru_video/film.py) 逐帧搬运预乘颜色与覆盖率，分别计算色根和边缘的响应。[optics.py](skills/ebru-video/scripts/ebru_video/optics.py) 让画面与针尖使用同一投影。[mineral.py](skills/ebru-video/scripts/ebru_video/mineral.py) 提供程序绘制的山形与印记。
 
-这是面向动画的近似解算。grid 控制物理网格，输出分辨率单独设置。放大输出不能替代增加网格细节。安装包没有原片的定制水下镜头、三维舟人、鱼跃或完整音乐制作流程。保留同一场景、参数和运行环境有助于复现，跨平台不承诺逐字节相同。
+这是面向动画的近似解算。grid 控制物理网格，输出分辨率单独设置。放大输出不能替代增加网格细节。公开版提供水下穿越、三维竹筏与撑篙人、重新建模的锦鲤。原片的专属纹理、摄影底图、音轨、书法和朱印编排未打包。保留同一场景、参数和运行环境有助于复现，跨平台不承诺逐字节相同。
 
 ## 验证
 
-安装后在仓库根目录运行 `python -m unittest discover -s tests -v`。测试覆盖路径、时序、受力、透明图、竖屏、帧数、音轨和防覆盖。render 自动完整解码并输出 SHA-256。播放流畅度和艺术效果仍需看片判断。
+准备好 C++17 编译器，安装后在仓库根目录运行 `python -m unittest discover -s tests -v`。测试覆盖路径、时序、受力、透明图、竖屏、帧数、音轨和防覆盖。render 自动完整解码并输出 SHA-256。播放流畅度和艺术效果仍需看片判断。
 
 本次发布未指定开源许可。转载、分发或商用前请联系作者。

@@ -316,6 +316,8 @@ class View:
                 tool = out.copy()
                 self.tool(tool, point, kind)
                 out = cv.addWeighted(out, 1 - contact, tool, contact, 0)
+        if self.film.cine:
+            out = self.film.cine.draw(out, t, H, w, tilt)
         return out
 
     def tool(self, img, point, kind):
