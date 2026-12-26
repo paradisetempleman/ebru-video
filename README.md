@@ -1,14 +1,16 @@
-# Ebru Video · 水纹画 Coding Video
+# Ebru Video · 一针山河
 
-用 JSON 写一支针的路径，让颜色在水面上留下轨迹。这个项目把《一针山河》制作中反复调过的运针、色股回弹、湖面透视和验片方法，整理成一个 **Codex 技能** 和一个 **本地 Python 渲染器**。两者可以分开用。
+用一支针在浮墨里牵出青绿山水，戳破灯笼，引出行草。锦鲤从水里带起朱砂，镜头退开，撑篙人从金河上穿过。
 
-![金川晓渡，青绿山形、金河与日出](gallery/river.jpg)
+[下载《一针山河》无声重绘版](https://github.com/paradisetempleman/ebru-video/releases/download/v0.3.0/shanhe-1080p.mp4) · [下载 Codex 技能和 Python 安装包](https://github.com/paradisetempleman/ebru-video/releases/tag/v0.3.0)
 
-[下载横版演示 · 金川晓渡](https://github.com/paradisetempleman/ebru-video/releases/download/v0.1.0/river-1080p.mp4) · [下载竖版演示 · 朱砂入碧](https://github.com/paradisetempleman/ebru-video/releases/download/v0.1.0/bloom-1080p.mp4) · [下载绯鳞渡](https://github.com/paradisetempleman/ebru-video/releases/download/v0.2.0/voyage.mp4) · [最新发布](https://github.com/paradisetempleman/ebru-video/releases/latest)
+[![安装包实算的末帧，点击下载 1080P 无声全片](gallery/shanhe.jpg)](https://github.com/paradisetempleman/ebru-video/releases/download/v0.3.0/shanhe-1080p.mp4)
 
-## 第一支短片
+## 从零渲染《一针山河》
 
-准备 Python 3.10 及以上版本、FFmpeg（含 libx264）和 ffprobe。以下命令适用于 macOS 与 Linux 的常见 shell。建议从 Python 3.11 开始。
+本片用独立命令 `ebru shanhe` 制作。完整画幅 1920 × 1080，24 fps，39.5 秒，共 948 帧。包里带 10 张自制美术图、针位和运镜两份控制表，以及逐帧计算用的 Python 和 C++17 源码。没有原片视频、音乐或预先算好的水流、印色、画面缓存。代码会在临时目录编译，先算本轮绘画与颜料，再算流体、角色和摄影机。完成后自动逐帧解码检查。
+
+准备 Python 3.11、FFmpeg（带 libx264）、ffprobe 和支持 C++17 的 clang++。实测平台为 macOS。程序也提供 Linux 编译入口，尚未在 Linux 验收。建议给输出目录留出 2 GiB 以上可用空间。完整渲染需要持续占用 CPU，进度按帧打印。
 
 ```sh
 git clone https://github.com/paradisetempleman/ebru-video.git
@@ -16,6 +18,25 @@ cd ebru-video
 python3.11 -m venv .venv
 . .venv/bin/activate
 python -m pip install .
+ebru doctor --cine
+ebru shanhe shanhe.mp4
+ebru verify shanhe.mp4
+```
+
+已经安装 wheel 时，直接执行最后三条命令。使用技能 ZIP 时，在独立 Python 环境装好脚本开头的依赖，将 `ebru` 换成 `python ebru-video/scripts/ebru.py`。输出文件存在时换新名字。
+
+- 想先验证编译和入水，运行 `ebru shanhe check.mp4 --smoke`。这只会生成 12 帧，不能验收全片。
+- 想换锦鲤颜色或调整水花，运行 `ebru shanhe new.mp4 --fish-color "#B93212" --splash 1.1`。
+- 想修改题材、笔触和镜头，阅读 [原片工程说明](skills/ebru-video/references/shanhe.md)。画面的几何和动作由专片脚本控制，不同题材需要重新绑定。
+- 本版保留 V90 的机位、主要动作、时长和自制素材。旧工程缺少部分中间阶段的生成代码，本次重新实现了鱼跃牵丝、朱砂成印及部分流场衔接，逐像素会有差异。公开文件都不带原片音轨。
+
+## 其他练习场景
+
+以下 JSON 示例可以练习单个动作。它们的构图、精度、渲染方法和《一针山河》不同。复现主片请用上面的命令。
+
+准备 Python 3.10 及以上版本、FFmpeg（含 libx264）和 ffprobe。以下命令适用于 macOS 与 Linux 的常见 shell。建议从 Python 3.11 开始。
+
+```sh
 ebru doctor
 ebru init river river.json
 ebru validate river.json
@@ -69,7 +90,11 @@ ebru render flower.json flower.mp4
 
 ## 交给 Codex 做下一集
 
-复制整个 [skills/ebru-video](skills/ebru-video) 到自己的 Codex 技能目录，或将 Release 中的技能 ZIP 解压到该目录。默认位置为 `~/.codex/skills`，已设置 CODEX_HOME 时用其下的 skills。保留已有同名技能，新会话中调用。
+复制整个 [skills/ebru-video](skills/ebru-video) 到自己的 Codex 技能目录，或将 Release 中的技能 ZIP 解压到该目录。默认位置为 `~/.codex/skills`，已设置 CODEX_HOME 时用其下的 skills。如有同名技能请先保留副本。建议用 `python3 -m zipfile -e ebru-video-skill-v0.3.0.zip skills` 解包，避免部分解压程序破坏中文文件名。新会话中调用。
+
+> 用 $ebru-video 先检查《一针山河》的分镜，用 shanhe 完整重绘无声全片，核对 948 帧和鱼跃成印的衔接。
+
+也可以另做简化练习。
 
 > 用 $ebru-video 做一集《潮生》。横版 8 秒，一滴石青被挑成潮头，金色细线回卷成河。用我提供的透明印章 PNG 收尾。先看分镜，再渲染小样，保留 JSON 和验片结果。
 
@@ -87,7 +112,7 @@ ebru render flower.json flower.mp4
 
 [water.py](skills/ebru-video/scripts/ebru_video/water.py) 从方向波谱计算波高、法线和载流，再叠加工具接触引起的余波。[film.py](skills/ebru-video/scripts/ebru_video/film.py) 逐帧搬运预乘颜色与覆盖率，分别计算色根和边缘的响应。[optics.py](skills/ebru-video/scripts/ebru_video/optics.py) 让画面与针尖使用同一投影。[mineral.py](skills/ebru-video/scripts/ebru_video/mineral.py) 提供程序绘制的山形与印记。
 
-这是面向动画的近似解算。grid 控制物理网格，输出分辨率单独设置。放大输出不能替代增加网格细节。公开版提供水下穿越、三维竹筏与撑篙人、重新建模的锦鲤。原片的专属纹理、摄影底图、音轨、书法和朱印编排未打包。保留同一场景、参数和运行环境有助于复现，跨平台不承诺逐字节相同。
+这是面向动画的近似解算。grid 控制物理网格，输出分辨率单独设置。放大输出不能替代增加网格细节。公开版提供水下穿越、三维竹筏与撑篙人、重新建模的锦鲤。JSON 练习场景使用简化材质。专片命令有独立的美术素材和渲染流程。保留同一场景、参数和运行环境有助于复现，跨平台不承诺逐字节相同。
 
 ## 验证
 

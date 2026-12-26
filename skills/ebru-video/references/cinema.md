@@ -1,6 +1,6 @@
 # 水下、鱼跃与撑篙
 
-先做一次不依赖原工程的短片，检查水线、尾鳍和篙尖。三个镜头都可以单独使用。[绯鳞渡](../scripts/ebru_video/examples/voyage.json) 提供完整配置，所有图形都由程序生成。
+如需复现《一针山河》，直接使用 [完整工程](shanhe.md)。以下为 JSON 练习。先做一次不依赖原工程的短片，检查水线、尾鳍和篙尖。三个镜头都可以单独使用。[绯鳞渡](../scripts/ebru_video/examples/voyage.json) 提供完整配置，所有图形都由程序生成。
 
 ```sh
 ebru doctor --cine

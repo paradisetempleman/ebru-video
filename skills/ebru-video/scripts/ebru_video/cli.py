@@ -42,6 +42,10 @@ def frames(film, view, indices):
 def operate(args):
     cmd = args.command
     cv.setNumThreads(3)
+    if cmd == "shanhe":
+        from .master import run
+
+        return run(args.out, args.smoke, args.fish_color, args.splash)
     if cmd == "doctor":
         media.tools()
         if args.cine:
@@ -151,6 +155,21 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("doctor", help="check the environment").add_argument(
         "--cine", action="store_true", help="compile all bundled C++17 passes"
+    )
+    epic = sub.add_parser(
+        "shanhe", help="render the complete 948-frame original scene, offline"
+    )
+    epic.add_argument("out", type=Path)
+    epic.add_argument(
+        "--smoke",
+        action="store_true",
+        help="render only the first 12 underwater exposures for installation checks",
+    )
+    epic.add_argument(
+        "--fish-color", default="#AA3E21", help="hex RGB colour of the koi patches"
+    )
+    epic.add_argument(
+        "--splash", type=float, default=0.91, help="water impact strength, 0..2"
     )
     init = sub.add_parser("init", help="copy a scene to edit")
     init.add_argument("preset", choices=["river", "bloom", "voyage"])

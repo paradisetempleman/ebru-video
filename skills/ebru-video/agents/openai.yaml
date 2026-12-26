@@ -1,4 +1,4 @@
 interface:
   display_name: "水纹画 Coding Video"
-  short_description: "制作针引流纹、油性颜料与湖面光影联动的本地水纹画短片，并逐镜核验"
+  short_description: "本地重绘《一针山河》，制作针引浮墨、鱼跃成印与舟人牵金的水纹画短片"
   default_prompt: "使用 $ebru-video 制作一段原创水纹画短片，先检查分镜，再本地渲染和审片。"
