@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ebru-video"
+version = "0.1.0"
+description = "Offline, needle-driven water marbling for short films"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26,<3", "scipy>=1.11,<2", "opencv-python-headless>=4.9,<6"]
+
+[project.scripts]
+ebru = "ebru_video.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "skills/ebru-video/scripts"}
+packages = ["ebru_video"]
+
+[tool.setuptools.package-data]
+ebru_video = ["examples/*.json"]
