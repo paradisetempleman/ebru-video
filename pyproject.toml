@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,6 +7,7 @@ name = "ebru-video"
 version = "0.3.0"
 description = "Offline, needle-driven water marbling for short films"
 readme = "README.md"
+license-files = ["LICENSE", "ARTWORK.md"]
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.26,<3", "scipy>=1.11,<2", "opencv-python-headless>=4.9,<6"]
 

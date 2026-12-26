@@ -1,5 +1,7 @@
 # Ebru Video · 一针山河
 
+[代码、技能与文档 · MIT](LICENSE) · [原画与成片 · 保留版权](ARTWORK.md)
+
 用一支针在浮墨里牵出青绿山水，戳破灯笼，引出行草。锦鲤从水里带起朱砂，镜头退开，撑篙人从金河上穿过。
 
 [下载《一针山河》无声重绘版](https://github.com/paradisetempleman/ebru-video/releases/download/v0.3.0/shanhe-1080p.mp4) · [下载 Codex 技能和 Python 安装包](https://github.com/paradisetempleman/ebru-video/releases/tag/v0.3.0)
@@ -118,4 +120,8 @@ ebru render flower.json flower.mp4
 
 准备好 C++17 编译器，安装后在仓库根目录运行 `python -m unittest discover -s tests -v`。测试覆盖路径、时序、受力、透明图、竖屏、帧数、音轨和防覆盖。render 自动完整解码并输出 SHA-256。播放流畅度和艺术效果仍需看片判断。
 
-本次发布未指定开源许可。转载、分发或商用前请联系作者。
+## 开源许可与作品版权
+
+源代码、Codex 技能说明、文档、JSON 示例配置和 CSV 控制表采用 [MIT 许可证](LICENSE)。
+
+**原画、材质图、预览图和成片保留版权。** 这些文件即使随安装包提供，也不适用 MIT 许可证。详见[素材与成片授权范围](ARTWORK.md)。
